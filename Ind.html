@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Terminal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #030706;
+    color: #00ff88;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 750px;
+    height: 550px;
+    background: #050d0a;
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00ff8855,
+                0 0 45px #00ff8822;
+    overflow: hidden;
+    animation: appear 1s ease;
+}
+
+.header {
+    padding: 15px;
+    background: #0b1913;
+    border-bottom: 1px solid #00ff8844;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dots {
+    color: #ff4545;
+    letter-spacing: 5px;
+}
+
+.screen {
+    height: 430px;
+    padding: 20px;
+    overflow-y: auto;
+    line-height: 1.7;
+}
+
+.line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.input-area {
+    display: flex;
+    padding: 12px 18px;
+    border-top: 1px solid #00ff8844;
+}
+
+.prompt {
+    margin-right: 8px;
+}
+
+input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ff88;
+    font-family: monospace;
+    font-size: 15px;
+    caret-color: #00ff88;
+}
+
+button {
+    background: #00ff88;
+    color: #00150b;
+    border: none;
+    padding: 8px 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #00ff88;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width:500px) {
+    .terminal {
+        height: 80vh;
+    }
+
+    .screen {
+        height: calc(80vh - 120px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+
+    <div class="header">
+        <span>CYBER TERMINAL v1.0</span>
+        <span class="dots">● ● ●</span>
+    </div>
+
+    <div class="screen" id="screen">
+        <div class="line">Initializing Cyber Terminal...</div>
+        <div class="line">System ready.</div>
+        <div class="line">Type 'help' to see commands.</div>
+        <br>
+    </div>
+
+    <div class="input-area">
+        <span class="prompt">root@cyber:~$</span>
+        <input id="command" placeholder="Enter command..." autofocus>
+        <button onclick="runCommand()">RUN</button>
+    </div>
+
+</div>
+
+<script>
+const screen = document.getElementById("screen");
+const input = document.getElementById("command");
+
+function print(text) {
+    const line = document.createElement("div");
+    line.className = "line";
+    line.textContent = text;
+    screen.appendChild(line);
+    screen.scrollTop = screen.scrollHeight;
+}
+
+function runCommand() {
+    const cmd = input.value.trim().toLowerCase();
+
+    if (!cmd) return;
+
+    print("root@cyber:~$ " + cmd);
+    input.value = "";
+
+    switch(cmd) {
+
+        case "help":
+            print("AVAILABLE COMMANDS:");
+            print("help       - Show commands");
+            print("about      - About terminal");
+            print("whoami     - Show user");
+            print("date       - Show current date");
+            print("time       - Show current time");
+            print("clear      - Clear terminal");
+            print("neofetch   - System information");
+            print("hack       - Run a harmless simulation");
+            print("matrix     - Matrix effect");
+            print("echo TEXT  - Display text");
+            break;
+
+        case "about":
+            print("Cyber Terminal - Interactive browser terminal.");
+            break;
+
+        case "whoami":
+            print("Guest User");
+            break;
+
+        case "date":
+            print(new Date().toDateString());
+            break;
+
+        case "time":
+            print(new Date().toLocaleTimeString());
+            break;
+
+        case "neofetch":
+            print("OS: Browser Environment");
+            print("Platform: " + navigator.platform);
+            print("Language: " + navigator.language);
+            print("Engine: " + navigator.userAgent);
+            break;
+
+        case "hack":
+            print("[SIMULATION] Starting harmless hacking animation...");
+            setTimeout(() => print("[SIMULATION] Access granted!"), 1000);
+            break;
+
+        case "matrix":
+            print("Wake up, user...");
+            print("The matrix is running.");
+            break;
+
+        case "clear":
+            screen.innerHTML = "";
+            break;
+
+        default:
+            if (cmd.startsWith("echo ")) {
+                print(cmd.slice(5));
+            } else {
+                print("Command not found. Type 'help'.");
+            }
+    }
+}
+
+input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") runCommand();
+});
+</script>
+
+</body>
+</html>
